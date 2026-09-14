@@ -1,17 +1,963 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import logoWhite from "../assets/logo-white.png";
+import logoNavy from "../assets/logo.png";
+import hero from "../assets/hero-rockies.jpg";
+import worker from "../assets/worker.jpg";
+import switchImg from "../assets/switch.jpg";
+import yard from "../assets/yard.jpg";
+import dusk from "../assets/railway.jpg";
 
+const email = "solutions@station24.ca";
+
+const points = [
+  {
+    n: "01",
+    title: "Transparent competitive pricing",
+    body: "No hidden markups. You see what the product costs and what it takes to get it to you.",
+  },
+  {
+    n: "02",
+    title: "Elimination of logistical bottlenecks",
+    body: "We find the hold-ups between plant, warehouse and right-of-way, and we remove them.",
+  },
+  {
+    n: "03",
+    title: "Kitting and custom labeling",
+    body: "Materials arrive grouped by job, labeled the way your crews read them, ready to go trackside.",
+  },
+  {
+    n: "04",
+    title: "Multiple sources for surety of supply",
+    body: "More than one qualified source behind every line item so a single outage never stops a project.",
+  },
+];
+
+const ticker = [
+  "Transparent competitive pricing",
+  "Elimination of logistical bottlenecks",
+  "Kitting and custom labeling",
+  "Multiple sources for surety of supply",
+  "Supporting Canada's rail industry",
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="Station 24 Ltd home">
+        <Image src={logoWhite} alt="Station 24 Ltd" width="120" densities={[1, 2]} loading="eager" />
+      </a>
+      <nav class="nav mono" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why us</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="top">
+    <Image
+      src={hero}
+      alt="A Canadian Pacific freight train rounding Morant's Curve in the snow-covered Rocky Mountains near Lake Louise"
+      class="hero-img"
+      widths={[800, 1400, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="wrap hero-body">
+      <p class="mono hero-kicker">
+        <span class="dot" aria-hidden="true"></span>
+        Rail supply chain &amp; turnkey solutions · Canada
+      </p>
+      <h1 class="hero-title">
+        <span class="line">Where the product is.</span>
+        <span class="line accent">Where your crews need it.</span>
+      </h1>
+      <p class="hero-sub">
+        Station 24 is an agile turnkey solution provider that enhances your existing supply chain.
+        We bridge the gap between where products are and where your crews need them.
+      </p>
+      <div class="hero-actions">
+        <a href={`mailto:${email}`} class="btn btn-amber">
+          Contact us
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#services" class="btn btn-ghost">What we do</a>
+      </div>
+    </div>
+    <div class="hero-board mono" aria-hidden="true">
+      <span>Platform</span>
+      <span class="board-num">24</span>
+      <span class="board-flap">Departing · On time</span>
+      <span class="board-flap right">Est. Ontario, Canada</span>
+    </div>
+  </section>
+
+  <!-- ========== TICKER ========== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {[0, 1].map(() => (
+        <ul>
+          {ticker.map((t) => (
+            <li>
+              <span class="ticker-mark">◆</span>
+              {t}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-side reveal">
+        <p class="mono section-label">01 — About</p>
+        <span class="about-watermark" aria-hidden="true">24</span>
+      </div>
+      <div class="about-main">
+        <h2 class="reveal">
+          At the forefront of supporting Canada's rail industry <em>through innovation.</em>
+        </h2>
+        <div class="about-copy reveal">
+          <p>
+            We recognize the importance of adapting to the changing landscape while upholding the
+            core principles of <strong>safety, reliability, and efficiency.</strong>
+          </p>
+          <p>
+            Delegate your procurement, logistics and project start-up management challenges to us.
+            We work with your existing supply chain instead of replacing it, so your crews get what
+            they need without you rebuilding how you buy.
+          </p>
+        </div>
+        <ul class="about-stats reveal">
+          <li>
+            <span class="stat-num">24<span class="stat-unit">/7</span></span>
+            <span class="mono">Availability</span>
+          </li>
+          <li>
+            <span class="stat-num">1</span>
+            <span class="mono">Point of contact</span>
+          </li>
+          <li>
+            <span class="stat-num">0</span>
+            <span class="mono">Hidden markups</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <p class="mono section-label reveal">02 — Services</p>
+      <div class="service-list">
+        <article class="service reveal">
+          <div class="service-media">
+            <Image
+              src={worker}
+              alt="A railway worker in an orange safety vest and hard hat walking a platform edge"
+              widths={[600, 900, 1400]}
+              sizes="(min-width: 900px) 45vw, 100vw"
+            />
+            <span class="service-tag mono">Platform 01</span>
+          </div>
+          <div class="service-text">
+            <h3>Turnkey Solution</h3>
+            <p>
+              Station 24 is an agile turnkey solution provider that enhances your existing supply
+              chain. Delegate your procurement, logistics and project start-up management
+              challenges to us, and put your people back on the work that matters.
+            </p>
+            <ul class="service-points">
+              <li>Procurement &amp; sourcing</li>
+              <li>Logistics coordination</li>
+              <li>Project start-up management</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service flip reveal">
+          <div class="service-media">
+            <Image
+              src={switchImg}
+              alt="Yellow manual track switch levers on a rail siding in daylight"
+              widths={[600, 900, 1400]}
+              sizes="(min-width: 900px) 45vw, 100vw"
+            />
+            <span class="service-tag mono">Platform 02</span>
+          </div>
+          <div class="service-text">
+            <h3>Supply Chain</h3>
+            <p>
+              Station 24 works with your existing supply chain but bridges the gap between where
+              products are and where your crews need them. Kitted, labeled and delivered to the
+              right siding at the right hour.
+            </p>
+            <ul class="service-points">
+              <li>Kitting &amp; custom labeling</li>
+              <li>Multi-source supply</li>
+              <li>Trackside delivery</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY ========== -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="why-head reveal">
+        <p class="mono section-label">03 — Why Station 24</p>
+        <h2>Built to keep <em>your line</em> moving.</h2>
+      </div>
+      <ol class="board">
+        {points.map((p) => (
+          <li class="board-row reveal">
+            <span class="board-n">{p.n}</span>
+            <span class="board-title">{p.title}</span>
+            <span class="board-body">{p.body}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== BAND ========== -->
+  <section class="band">
+    <Image
+      src={yard}
+      alt="A wide rail yard filled with freight cars under an overcast sky"
+      class="band-img"
+      widths={[800, 1400, 2400]}
+      sizes="100vw"
+    />
+    <div class="band-veil" aria-hidden="true"></div>
+    <div class="wrap band-body reveal">
+      <p class="band-quote">
+        "We don't replace your supply chain. We make it reach further."
+      </p>
+      <p class="mono">— Station 24 Ltd</p>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-main reveal">
+        <p class="mono section-label">04 — Contact</p>
+        <h2>Let's talk about <em>your next project.</em></h2>
+        <a href={`mailto:${email}`} class="contact-email">
+          {email}
+        </a>
+        <p class="contact-note">
+          We are currently updating our website to showcase our newest products and services.
+          Please contact us for more information in the meantime.
+        </p>
+      </div>
+      <div class="contact-media reveal">
+        <Image
+          src={dusk}
+          alt="A locomotive's headlights approaching down the track at dusk"
+          widths={[600, 900, 1200]}
+          sizes="(min-width: 900px) 38vw, 100vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <Image src={logoNavy} alt="Station 24 Ltd" width="96" densities={[1, 2]} />
+      </div>
+      <div class="footer-col">
+        <p class="mono">Station 24 Ltd</p>
+        <p>Supporting Canada's rail industry through innovation.</p>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Contact</p>
+        <a href={`mailto:${email}`}>{email}</a>
+      </div>
+      <div class="footer-col footer-credits">
+        <p class="mono">Photography</p>
+        <p>
+          <a href="https://unsplash.com/@zetaplusae" rel="noopener">Wenhao Ji</a>,
+          <a href="https://unsplash.com/@bantaru_" rel="noopener">Bantar Prakoso</a>,
+          <a href="https://unsplash.com/@pavelba" rel="noopener">Pavel Ondera</a>,
+          <a href="https://unsplash.com/@federi" rel="noopener">Patrick Federi</a> via Unsplash
+        </p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom mono">
+      <span>© {new Date().getFullYear()} Station 24 Ltd. All rights reserved.</span>
+      <span>station24.ca</span>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* ---------- Header ---------- */
+  .site-header {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 10;
+    padding-block: 1.25rem;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand img {
+    width: clamp(64px, 8vw, 96px);
+    height: auto;
+  }
+  .nav {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    align-items: center;
+  }
+  .nav a {
+    text-decoration: none;
+    color: rgba(243, 239, 230, 0.85);
+    padding-block: 0.4rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav a:hover {
+    color: #fff;
+    border-color: var(--amber);
+  }
+  .nav-cta {
+    padding: 0.55rem 0.9rem !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: 2px;
+  }
+  .nav-cta:hover {
+    border-color: var(--amber) !important;
+    background: rgba(242, 165, 28, 0.12);
+  }
+  @media (max-width: 640px) {
+    .nav a:not(.nav-cta) {
+      display: none;
+    }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-content: end;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    z-index: -2;
+    animation: hero-drift 18s ease-out both;
+  }
+  @keyframes hero-drift {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+  .hero-veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(5, 7, 58, 0.55) 0%, rgba(5, 7, 58, 0.15) 35%, rgba(5, 7, 58, 0.92) 100%),
+      linear-gradient(90deg, rgba(5, 7, 58, 0.55), transparent 60%);
+  }
+  .hero-veil::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .hero-body {
+    padding-block: clamp(7rem, 16vh, 11rem) clamp(3rem, 8vh, 6rem);
+    max-width: 62rem;
+    margin-inline: var(--gutter) auto;
+  }
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--amber-2);
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.9s 0.1s both;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 0 rgba(242, 165, 28, 0.6);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(242, 165, 28, 0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(242, 165, 28, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(242, 165, 28, 0); }
+  }
+  .hero-title {
+    font-size: clamp(3.4rem, 9.5vw, 8rem);
+    line-height: 0.88;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .hero-title .line {
+    display: block;
+    animation: fade-up 1s 0.25s both;
+  }
+  .hero-title .accent {
+    color: var(--amber);
+    animation-delay: 0.4s;
+  }
+  .hero-sub {
+    margin-top: 1.75rem;
+    max-width: 34rem;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    color: rgba(243, 239, 230, 0.86);
+    animation: fade-up 1s 0.55s both;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 2.25rem;
+    animation: fade-up 1s 0.7s both;
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 1.15rem;
+    padding: 0.85rem 1.4rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn-amber {
+    background: var(--amber);
+    color: var(--navy-ink);
+  }
+  .btn-amber:hover {
+    background: var(--amber-2);
+  }
+  .btn-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+  }
+  .btn-ghost:hover {
+    border-color: #fff;
+  }
+  .hero-board {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem var(--gutter);
+    border-top: 1px solid var(--rule);
+    color: rgba(243, 239, 230, 0.7);
+    background: rgba(2, 3, 38, 0.55);
+    backdrop-filter: blur(6px);
+  }
+  .board-num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2rem;
+    letter-spacing: 0;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .board-flap.right {
+    justify-self: end;
+  }
+  @media (max-width: 640px) {
+    .hero-board {
+      grid-template-columns: auto auto 1fr;
+    }
+    .board-flap.right {
+      display: none;
+    }
+  }
+
+  /* ---------- Ticker ---------- */
+  .ticker {
+    background: var(--amber);
+    color: var(--navy-ink);
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-block: 1px solid var(--navy-ink);
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 38s linear infinite;
+  }
+  .ticker ul {
+    display: flex;
+    gap: 3rem;
+    padding: 0.8rem 1.5rem;
+    margin: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .ticker li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .ticker-mark {
+    font-size: 0.6em;
+  }
+  @keyframes ticker {
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    .hero-img { animation: none; }
+  }
+
+  /* ---------- Section commons ---------- */
+  .section-label {
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+  h2 {
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    text-wrap: balance;
+  }
+  h2 em {
+    font-style: normal;
+    color: var(--amber);
+  }
+
+  /* ---------- About ---------- */
+  .about {
+    background: var(--paper);
+    color: var(--navy-ink);
+    padding-block: clamp(5rem, 12vw, 10rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .about .section-label {
+    color: var(--navy-ink);
+    opacity: 0.6;
+  }
+  .about h2 em {
+    color: var(--navy-ink);
+    font-style: italic;
+    font-weight: 700;
+    opacity: 0.55;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 2.2fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .about-side {
+    position: sticky;
+    top: 2rem;
+  }
+  .about-watermark {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(8rem, 22vw, 22rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(1, 0, 80, 0.28);
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+  .about-copy {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+    font-size: 1.125rem;
+    color: rgba(1, 0, 80, 0.85);
+  }
+  .about-stats {
+    list-style: none;
+    padding: 0;
+    margin: 3.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--rule-dark);
+  }
+  .about-stats li {
+    padding: 1.5rem 1rem 1.5rem 0;
+    border-right: 1px solid var(--rule-dark);
+    display: grid;
+    gap: 0.35rem;
+  }
+  .about-stats li + li {
+    padding-left: 1.25rem;
+  }
+  .about-stats li:last-child {
+    border-right: 0;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 1;
+  }
+  .stat-unit {
+    font-size: 0.5em;
+    color: var(--amber);
+    vertical-align: top;
+  }
+  .about-stats .mono {
+    opacity: 0.6;
+  }
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-side {
+      position: static;
+    }
+    .about-watermark {
+      position: absolute;
+      right: -0.1em;
+      top: 0.2em;
+      font-size: 11rem;
+      opacity: 0.6;
+    }
+    .about-stats {
+      grid-template-columns: 1fr;
+    }
+    .about-stats li {
+      border-right: 0;
+      border-bottom: 1px solid var(--rule-dark);
+      padding-left: 0 !important;
+    }
+  }
+
+  /* ---------- Services ---------- */
+  .services {
+    background: var(--navy);
+    padding-block: clamp(5rem, 12vw, 9rem);
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px);
+    background-size: 100% 96px;
+    background-position: 0 -1px;
+  }
+  .service-list {
+    display: grid;
+    gap: clamp(4rem, 8vw, 7rem);
+  }
+  .service {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .service.flip .service-media {
+    order: 2;
+  }
+  .service-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+  }
+  .service-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .service:hover .service-media img {
+    transform: scale(1.04);
+  }
+  .service-tag {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    background: var(--amber);
+    color: var(--navy-ink);
+    padding: 0.4rem 0.7rem;
+    border-radius: 2px;
+  }
+  .service h3 {
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    margin-bottom: 1.25rem;
+  }
+  .service-text p {
+    color: rgba(243, 239, 230, 0.82);
+    max-width: 36rem;
+  }
+  .service-points {
+    list-style: none;
+    padding: 0;
+    margin: 1.75rem 0 0;
+    display: grid;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber-2);
+  }
+  .service-points li::before {
+    content: "— ";
+    opacity: 0.6;
+  }
+  @media (max-width: 860px) {
+    .service {
+      grid-template-columns: 1fr;
+    }
+    .service.flip .service-media {
+      order: 0;
+    }
+  }
+
+  /* ---------- Why (departure board) ---------- */
+  .why {
+    background: var(--navy-deep);
+    padding-block: clamp(5rem, 12vw, 9rem);
+  }
+  .why-head {
+    max-width: 50rem;
+    margin-bottom: 3rem;
+  }
+  .board {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .board-row {
+    display: grid;
+    grid-template-columns: 4rem 1.2fr 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.3s, padding-left 0.3s;
+  }
+  .board-row:hover {
+    background: rgba(242, 165, 28, 0.05);
+    padding-left: 0.5rem;
+  }
+  .board-n {
+    font-family: var(--font-mono);
+    color: var(--amber);
+    font-size: 0.85rem;
+  }
+  .board-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .board-body {
+    color: rgba(243, 239, 230, 0.7);
+    font-size: 1rem;
+  }
+  @media (max-width: 720px) {
+    .board-row {
+      grid-template-columns: 3rem 1fr;
+    }
+    .board-body {
+      grid-column: 2;
+    }
+  }
+
+  /* ---------- Band ---------- */
+  .band {
+    position: relative;
+    min-height: 60vh;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .band-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: saturate(0.6);
+  }
+  .band-veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(1, 0, 80, 0.72);
+    mix-blend-mode: multiply;
+  }
+  .band-body {
+    text-align: center;
+    padding-block: 5rem;
+  }
+  .band-quote {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(2rem, 5.5vw, 5rem);
+    line-height: 0.95;
+    max-width: 22ch;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  .band-body .mono {
+    margin-top: 1.5rem;
+    color: var(--amber-2);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    background: var(--paper);
+    color: var(--navy-ink);
+    padding-block: clamp(5rem, 12vw, 9rem);
+  }
+  .contact .section-label {
+    color: var(--navy-ink);
+    opacity: 0.6;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .contact-email {
+    display: inline-block;
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 4vw, 3.4rem);
+    text-decoration: none;
+    line-height: 1;
+    padding-bottom: 0.15em;
+    border-bottom: 4px solid var(--amber);
+    word-break: break-all;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-email:hover {
+    color: var(--amber);
+    border-color: var(--navy-ink);
+  }
+  .contact-note {
+    margin-top: 2rem;
+    max-width: 34rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--amber);
+    background: var(--paper-2);
+    color: rgba(1, 0, 80, 0.8);
+    font-size: 1rem;
+  }
+  .contact-media img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: 0 40px 80px -30px rgba(1, 0, 80, 0.45);
+  }
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+    .contact-media img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    background: var(--paper-2);
+    color: var(--navy-ink);
+    padding-block: 3.5rem 1.5rem;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: auto 1.2fr 1fr 1.4fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .footer-brand img {
+    width: 72px;
+  }
+  .footer-col {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+  .footer-col .mono {
+    opacity: 0.55;
+  }
+  .footer-col a {
+    text-decoration-color: var(--amber);
+    text-underline-offset: 3px;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    opacity: 0.6;
+  }
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    .footer-bottom {
+      flex-direction: column;
+    }
+  }
+</style>
