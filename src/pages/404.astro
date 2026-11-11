@@ -2,6 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+
+// Rendered by the Worker: the platform stores prerendered files without a Content-Type,
+// and a not-found answer for an on-demand page would otherwise show as text.
+export const prerender = false;
 ---
 
 <Layout title="Page not found — Station 24 Ltd">
