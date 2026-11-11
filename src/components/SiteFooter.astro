@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import logoNavy from "../assets/logo.png";
 
 const email = "solutions@station24.ca";
 ---
@@ -8,7 +6,7 @@ const email = "solutions@station24.ca";
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <Image src={logoNavy} alt="Station 24 Ltd" width="96" densities={[1, 2]} />
+      <img src="/brand/logo-96.webp" srcset="/brand/logo-96.webp 1x, /brand/logo-192.webp 2x" alt="Station 24 Ltd" width="96" height="106" loading="lazy" />
     </div>
     <div class="footer-col">
       <p class="mono">Station 24 Ltd</p>
