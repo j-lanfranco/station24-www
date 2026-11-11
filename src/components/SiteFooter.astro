@@ -1,0 +1,93 @@
+---
+import { Image } from "astro:assets";
+import logoNavy from "../assets/logo.png";
+
+const email = "solutions@station24.ca";
+---
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <Image src={logoNavy} alt="Station 24 Ltd" width="96" densities={[1, 2]} />
+    </div>
+    <div class="footer-col">
+      <p class="mono">Station 24 Ltd</p>
+      <p>Supporting Canada's rail industry through innovation.</p>
+    </div>
+    <div class="footer-col">
+      <p class="mono">Contact</p>
+      <a href={`mailto:${email}`}>{email}</a>
+      <a href="/news">News</a>
+      <a href="/#newsletter">Newsletter</a>
+    </div>
+    <div class="footer-col footer-credits">
+      <p class="mono">Photography</p>
+      <p>
+        <a href="https://unsplash.com/@zetaplusae" rel="noopener">Wenhao Ji</a>,
+        <a href="https://unsplash.com/@bantaru_" rel="noopener">Bantar Prakoso</a>,
+        <a href="https://unsplash.com/@pavelba" rel="noopener">Pavel Ondera</a>,
+        <a href="https://unsplash.com/@federi" rel="noopener">Patrick Federi</a> via Unsplash
+      </p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom mono">
+    <span>© {new Date().getFullYear()} Station 24 Ltd. All rights reserved.</span>
+    <a href="https://agents.host" class="attribution" rel="noopener">Built on agents.host</a>
+  </div>
+</footer>
+
+<style>
+  /* ---------- Footer ---------- */
+  .footer {
+    background: var(--paper-2);
+    color: var(--navy-ink);
+    padding-block: 3.5rem 1.5rem;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: auto 1.2fr 1fr 1.4fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .footer-brand img {
+    width: 72px;
+  }
+  .footer-col {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+  .footer-col .mono {
+    opacity: 0.55;
+  }
+  .footer-col a {
+    text-decoration-color: var(--amber);
+    text-underline-offset: 3px;
+  }
+  .attribution {
+    color: inherit;
+    text-decoration: none;
+  }
+  .attribution:hover {
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    opacity: 0.6;
+  }
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    .footer-bottom {
+      flex-direction: column;
+    }
+  }
+</style>

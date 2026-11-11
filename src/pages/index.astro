@@ -1,8 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
-import logoWhite from "../assets/logo-white.png";
-import logoNavy from "../assets/logo.png";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import LatestNews from "../components/LatestNews.astro";
+import NewsletterBand from "../components/NewsletterBand.astro";
+import ContactForm from "../components/ContactForm.astro";
 import hero from "../assets/hero-rockies.jpg";
 import worker from "../assets/worker.jpg";
 import switchImg from "../assets/switch.jpg";
@@ -44,20 +47,7 @@ const ticker = [
 ---
 
 <Layout>
-  <!-- ========== HEADER ========== -->
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="#top" class="brand" aria-label="Station 24 Ltd home">
-        <Image src={logoWhite} alt="Station 24 Ltd" width="120" densities={[1, 2]} loading="eager" />
-      </a>
-      <nav class="nav mono" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#why">Why us</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <SiteHeader overlay />
 
   <!-- ========== HERO ========== -->
   <section class="hero" id="top">
@@ -85,7 +75,7 @@ const ticker = [
         We bridge the gap between where products are and where your crews need them.
       </p>
       <div class="hero-actions">
-        <a href={`mailto:${email}`} class="btn btn-amber">
+        <a href="#contact" class="btn btn-amber">
           Contact us
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -253,19 +243,33 @@ const ticker = [
     </div>
   </section>
 
+  <!-- ========== NEWS ========== -->
+  <section class="news" id="news">
+    <div class="wrap">
+      <div class="news-head reveal">
+        <p class="mono section-label">04 — News</p>
+        <h2>Latest from <em>the line.</em></h2>
+      </div>
+      <LatestNews server:defer>
+        <p slot="fallback" class="news-loading mono">Loading the latest news…</p>
+      </LatestNews>
+      <div class="news-newsletter">
+        <NewsletterBand />
+      </div>
+    </div>
+  </section>
+
   <!-- ========== CONTACT ========== -->
   <section class="contact" id="contact">
     <div class="wrap contact-grid">
       <div class="contact-main reveal">
-        <p class="mono section-label">04 — Contact</p>
+        <p class="mono section-label">05 — Contact</p>
         <h2>Let's talk about <em>your next project.</em></h2>
         <a href={`mailto:${email}`} class="contact-email">
           {email}
         </a>
-        <p class="contact-note">
-          We are currently updating our website to showcase our newest products and services.
-          Please contact us for more information in the meantime.
-        </p>
+        <p class="contact-lead">Tell us what you need on site and when. We'll come back to you with a plan.</p>
+        <ContactForm />
       </div>
       <div class="contact-media reveal">
         <Image
@@ -278,86 +282,10 @@ const ticker = [
     </div>
   </section>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <Image src={logoNavy} alt="Station 24 Ltd" width="96" densities={[1, 2]} />
-      </div>
-      <div class="footer-col">
-        <p class="mono">Station 24 Ltd</p>
-        <p>Supporting Canada's rail industry through innovation.</p>
-      </div>
-      <div class="footer-col">
-        <p class="mono">Contact</p>
-        <a href={`mailto:${email}`}>{email}</a>
-      </div>
-      <div class="footer-col footer-credits">
-        <p class="mono">Photography</p>
-        <p>
-          <a href="https://unsplash.com/@zetaplusae" rel="noopener">Wenhao Ji</a>,
-          <a href="https://unsplash.com/@bantaru_" rel="noopener">Bantar Prakoso</a>,
-          <a href="https://unsplash.com/@pavelba" rel="noopener">Pavel Ondera</a>,
-          <a href="https://unsplash.com/@federi" rel="noopener">Patrick Federi</a> via Unsplash
-        </p>
-      </div>
-    </div>
-    <div class="wrap footer-bottom mono">
-      <span>© {new Date().getFullYear()} Station 24 Ltd. All rights reserved.</span>
-      <span>station24.ca</span>
-    </div>
-  </footer>
+  <SiteFooter />
 </Layout>
 
 <style>
-  /* ---------- Header ---------- */
-  .site-header {
-    position: absolute;
-    inset: 0 0 auto 0;
-    z-index: 10;
-    padding-block: 1.25rem;
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .brand img {
-    width: clamp(64px, 8vw, 96px);
-    height: auto;
-  }
-  .nav {
-    display: flex;
-    gap: clamp(1rem, 2.5vw, 2.25rem);
-    align-items: center;
-  }
-  .nav a {
-    text-decoration: none;
-    color: rgba(243, 239, 230, 0.85);
-    padding-block: 0.4rem;
-    border-bottom: 1px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .nav a:hover {
-    color: #fff;
-    border-color: var(--amber);
-  }
-  .nav-cta {
-    padding: 0.55rem 0.9rem !important;
-    border: 1px solid var(--rule) !important;
-    border-radius: 2px;
-  }
-  .nav-cta:hover {
-    border-color: var(--amber) !important;
-    background: rgba(242, 165, 28, 0.12);
-  }
-  @media (max-width: 640px) {
-    .nav a:not(.nav-cta) {
-      display: none;
-    }
-  }
-
   /* ---------- Hero ---------- */
   .hero {
     position: relative;
@@ -455,37 +383,6 @@ const ticker = [
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(22px); }
     to { opacity: 1; transform: none; }
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-display);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 1.15rem;
-    padding: 0.85rem 1.4rem;
-    border-radius: 2px;
-    text-decoration: none;
-    transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
-  }
-  .btn:hover {
-    transform: translateY(-2px);
-  }
-  .btn-amber {
-    background: var(--amber);
-    color: var(--navy-ink);
-  }
-  .btn-amber:hover {
-    background: var(--amber-2);
-  }
-  .btn-ghost {
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    color: #fff;
-  }
-  .btn-ghost:hover {
-    border-color: #fff;
   }
   .hero-board {
     display: grid;
@@ -856,6 +753,22 @@ const ticker = [
     color: var(--amber-2);
   }
 
+  /* ---------- News ---------- */
+  .news {
+    padding-block: clamp(5rem, 12vw, 9rem);
+    border-top: 1px solid var(--rule);
+  }
+  .news-head {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .news-loading {
+    color: rgba(243, 239, 230, 0.6);
+    min-height: 6rem;
+  }
+  .news-newsletter {
+    margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
   /* ---------- Contact ---------- */
   .contact {
     background: var(--paper);
@@ -870,7 +783,11 @@ const ticker = [
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: clamp(2rem, 6vw, 6rem);
-    align-items: center;
+    align-items: start;
+  }
+  .contact-media {
+    position: sticky;
+    top: 2rem;
   }
   .contact-email {
     display: inline-block;
@@ -889,14 +806,10 @@ const ticker = [
     color: var(--amber);
     border-color: var(--navy-ink);
   }
-  .contact-note {
-    margin-top: 2rem;
+  .contact-lead {
+    margin-block: 2rem 2.25rem;
     max-width: 34rem;
-    padding: 1.25rem 1.5rem;
-    border-left: 3px solid var(--amber);
-    background: var(--paper-2);
     color: rgba(1, 0, 80, 0.8);
-    font-size: 1rem;
   }
   .contact-media img {
     width: 100%;
@@ -914,50 +827,4 @@ const ticker = [
     }
   }
 
-  /* ---------- Footer ---------- */
-  .footer {
-    background: var(--paper-2);
-    color: var(--navy-ink);
-    padding-block: 3.5rem 1.5rem;
-    border-top: 1px solid var(--rule-dark);
-  }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: auto 1.2fr 1fr 1.4fr;
-    gap: 2.5rem;
-    align-items: start;
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--rule-dark);
-  }
-  .footer-brand img {
-    width: 72px;
-  }
-  .footer-col {
-    display: grid;
-    gap: 0.5rem;
-    font-size: 0.95rem;
-  }
-  .footer-col .mono {
-    opacity: 0.55;
-  }
-  .footer-col a {
-    text-decoration-color: var(--amber);
-    text-underline-offset: 3px;
-  }
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 1.25rem;
-    opacity: 0.6;
-  }
-  @media (max-width: 860px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 1.75rem;
-    }
-    .footer-bottom {
-      flex-direction: column;
-    }
-  }
 </style>

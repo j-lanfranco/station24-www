@@ -1,0 +1,88 @@
+---
+import { Image } from "astro:assets";
+import logoWhite from "../assets/logo-white.png";
+
+interface Props {
+  /** Over the home page's hero image rather than on its own navy band. */
+  overlay?: boolean;
+  current?: "news";
+}
+
+const { overlay = false, current } = Astro.props;
+---
+
+<header class:list={["site-header", { overlay }]}>
+  <div class="wrap header-inner">
+    <a href="/" class="brand" aria-label="Station 24 Ltd home">
+      <Image src={logoWhite} alt="Station 24 Ltd" width="120" densities={[1, 2]} loading="eager" />
+    </a>
+    <nav class="nav mono" aria-label="Primary">
+      <a href="/#about">About</a>
+      <a href="/#services">Services</a>
+      <a href="/#why">Why us</a>
+      <a href="/news" aria-current={current === "news" ? "page" : undefined}>News</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* ---------- Header ---------- */
+  .site-header {
+    position: relative;
+    background: var(--navy-deep);
+    border-bottom: 1px solid var(--rule);
+    z-index: 10;
+    padding-block: 1.25rem;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand img {
+    width: clamp(64px, 8vw, 96px);
+    height: auto;
+  }
+  .nav {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    align-items: center;
+  }
+  .nav a {
+    text-decoration: none;
+    color: rgba(243, 239, 230, 0.85);
+    padding-block: 0.4rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav a:hover {
+    color: #fff;
+    border-color: var(--amber);
+  }
+  .nav-cta {
+    padding: 0.55rem 0.9rem !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: 2px;
+  }
+  .nav-cta:hover {
+    border-color: var(--amber) !important;
+    background: rgba(242, 165, 28, 0.12);
+  }
+  @media (max-width: 640px) {
+    .nav a:not(.nav-cta) {
+      display: none;
+    }
+  }
+  .site-header.overlay {
+    position: absolute;
+    inset: 0 0 auto 0;
+    background: none;
+    border-bottom: 0;
+  }
+  .nav a[aria-current="page"] {
+    color: #fff;
+    border-color: var(--amber);
+  }
+</style>

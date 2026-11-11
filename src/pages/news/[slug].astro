@@ -1,0 +1,215 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import NewsletterBand from "../../components/NewsletterBand.astro";
+import { articleBySlug, categoryLabel, formatDate, renderArticleBody } from "../../lib/news";
+
+export const prerender = false;
+
+const slug = Astro.params.slug ?? "";
+const article = await articleBySlug(slug).catch((error) => {
+  console.error("article unavailable", error);
+  return null;
+});
+if (article === undefined) return new Response(null, { status: 404 });
+if (article === null) {
+  Astro.response.status = 503;
+}
+Astro.response.headers.set("cache-control", "public, max-age=60");
+
+const site = Astro.site ?? new URL("https://station24.ca");
+const image = article?.cover_image ? new URL(article.cover_image.url, site).toString() : undefined;
+const structured = article && {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: article.title,
+  description: article.excerpt,
+  datePublished: article.published_at,
+  ...(image ? { image: [image] } : {}),
+  author: article.author ? { "@type": "Person", name: article.author } : { "@type": "Organization", name: "Station 24 Ltd" },
+  publisher: { "@type": "Organization", name: "Station 24 Ltd", url: site.toString() },
+  mainEntityOfPage: new URL(`/news/${article.slug}`, site).toString(),
+};
+---
+
+<Layout
+  title={article ? `${article.title} — Station 24 Ltd` : "News — Station 24 Ltd"}
+  description={article?.excerpt}
+  image={image}
+  type="article"
+>
+  {structured && <script slot="head" type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g, "\\u003c")} />}
+  <SiteHeader current="news" />
+  <main>
+    {
+      article ? (
+        <article class="article">
+          <header class="article-head">
+            <div class="wrap narrow">
+              <a href="/news" class="mono back">← All news</a>
+              <p class="mono article-meta">
+                {article.category && <span>{categoryLabel[article.category]}</span>}
+                <time datetime={article.published_at}>{formatDate(article.published_at)}</time>
+                {article.author && <span>By {article.author}</span>}
+              </p>
+              <h1>{article.title}</h1>
+              <p class="article-excerpt">{article.excerpt}</p>
+            </div>
+          </header>
+          {article.cover_image && (
+            <figure class="wrap article-cover">
+              <img src={article.cover_image.url} alt={article.cover_alt ?? ""} />
+            </figure>
+          )}
+          <div class="article-paper">
+            <div class="wrap narrow prose" set:html={renderArticleBody(article.body)} />
+            {article.tags && article.tags.length > 0 && (
+              <ul class="wrap narrow tags mono">
+                {article.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            )}
+          </div>
+        </article>
+      ) : (
+        <section class="wrap narrow unavailable">
+          <h1>Article unavailable</h1>
+          <p>This article can't be shown right now. Please try again in a minute.</p>
+          <a href="/news" class="btn btn-ghost">All news</a>
+        </section>
+      )
+    }
+    <section class="article-newsletter">
+      <div class="wrap">
+        <NewsletterBand />
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .narrow {
+    max-width: 46rem;
+  }
+  .article-head {
+    padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3rem);
+  }
+  .back {
+    display: inline-block;
+    color: rgba(243, 239, 230, 0.7);
+    text-decoration: none;
+    margin-bottom: 2rem;
+  }
+  .back:hover {
+    color: var(--amber);
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    color: var(--amber-2);
+    margin-bottom: 1.25rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+    text-wrap: balance;
+  }
+  .article-excerpt {
+    margin-top: 1.5rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    color: rgba(243, 239, 230, 0.85);
+  }
+  .article-cover {
+    margin-block: 0;
+    max-width: 72rem;
+    position: relative;
+    z-index: 1;
+    margin-bottom: -6rem;
+  }
+  .article-cover img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  .article-paper {
+    background: var(--paper);
+    color: var(--navy-ink);
+    padding-block: clamp(3rem, 6vw, 4.5rem) clamp(3.5rem, 7vw, 5rem);
+  }
+  .article-cover + .article-paper {
+    padding-top: calc(6rem + clamp(2.5rem, 5vw, 4rem));
+  }
+  .prose {
+    font-size: 1.1rem;
+    line-height: 1.75;
+  }
+  .prose :global(> * + *) {
+    margin-top: 1.25em;
+  }
+  .prose :global(h2),
+  .prose :global(h3) {
+    margin-top: 2em;
+    line-height: 1;
+  }
+  .prose :global(h2) {
+    font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  }
+  .prose :global(h3) {
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  }
+  .prose :global(a) {
+    color: var(--navy-ink);
+    text-decoration-color: var(--amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.4em;
+  }
+  .prose :global(li + li) {
+    margin-top: 0.4em;
+  }
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    border-left: 3px solid var(--amber);
+    font-style: italic;
+  }
+  .prose :global(img) {
+    border-radius: 2px;
+  }
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--paper-2);
+    padding: 0.1em 0.35em;
+  }
+  .prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin-top: 3rem;
+  }
+  .tags li {
+    border: 1px solid var(--rule-dark);
+    padding: 0.35rem 0.6rem;
+  }
+  .unavailable {
+    padding-block: clamp(4rem, 10vw, 7rem);
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .article-newsletter {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+</style>
