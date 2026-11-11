@@ -1,6 +1,7 @@
 /**
  * A site with Worker code sets its own headers (the platform adds its CSP to static-only sites).
- * Mirrored for the prerendered pages in public/_headers.
+ * Mirrored for the prerendered pages in public/_headers, without nosniff: the platform uploads
+ * static files without a Content-Type, so browsers must sniff them to render them.
  */
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
