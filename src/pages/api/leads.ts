@@ -52,10 +52,17 @@ const parse = (fields: Fields, sourceUrl: string): { submission?: Submission; is
 
 const NOTIFY = "solutions@station24.ca";
 
-/** The team learns of an enquiry by email too; the lead is already saved, so a refused mail only logs. */
+const subjectFor = (s: Submission) =>
+  s.kind === "newsletter"
+    ? `Newsletter sign-up: ${s.name}${s.company ? `, ${s.company}` : ""}`
+    : `Website enquiry: ${s.name}${s.company ? `, ${s.company}` : ""}`;
+
+/** The team learns of every submission by email too; the lead is already saved, so a refused mail only logs. */
 const notifyTeam = async (s: Submission, outcome: string, id: string) => {
   const lines = [
-    `${s.name} <${s.email}> sent an enquiry from ${s.sourceUrl}.`,
+    s.kind === "newsletter"
+      ? `${s.name} <${s.email}> signed up for the newsletter from ${s.sourceUrl}.`
+      : `${s.name} <${s.email}> sent an enquiry from ${s.sourceUrl}.`,
     "",
     s.company && `Company: ${s.company}`,
     s.jobTitle && `Job title: ${s.jobTitle}`,
@@ -68,9 +75,9 @@ const notifyTeam = async (s: Submission, outcome: string, id: string) => {
     `Lead ${outcome === "created" ? "created" : "updated"} in agents.host (Leads, ${id}). Reply to this email to answer them.`,
   ].filter((line) => line !== undefined);
   try {
-    await sendSiteEmail({ to: [NOTIFY], subject: `Website enquiry: ${s.name}${s.company ? `, ${s.company}` : ""}`, text: lines.join("\n"), replyTo: s.email, key: `enquiry:${id}:${Date.now()}` });
+    await sendSiteEmail({ to: [NOTIFY], subject: subjectFor(s), text: lines.join("\n"), replyTo: s.email, key: `${s.kind}:${id}:${Date.now()}` });
   } catch (error) {
-    console.error("enquiry notification not sent", error);
+    console.error(`${s.kind} notification not sent`, error);
   }
 };
 
@@ -93,11 +100,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   try {
     const saved = await saveSubmission(submission);
-    if (submission.kind === "enquiry") {
-      const ctx = (locals as { cfContext?: ExecutionContext }).cfContext;
-      const notifying = notifyTeam(submission, saved.outcome, saved.id);
-      ctx ? ctx.waitUntil(notifying) : await notifying;
-    }
+    const ctx = (locals as { cfContext?: ExecutionContext }).cfContext;
+    const notifying = notifyTeam(submission, saved.outcome, saved.id);
+    ctx ? ctx.waitUntil(notifying) : await notifying;
     return json(200, { ok: true });
   } catch (error) {
     console.error("lead not saved", error);
