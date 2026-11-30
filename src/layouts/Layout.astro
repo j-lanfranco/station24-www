@@ -1,4 +1,5 @@
 ---
+import { env } from "cloudflare:workers";
 import "../styles/global.css";
 
 interface Props {
@@ -18,6 +19,11 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+// The platform publishes each site's brand stylesheet on its own host.
+const brandCss =
+  env.AGENTSHOST_API_URL && env.AGENTSHOST_SITE_ID
+    ? `${new URL(env.AGENTSHOST_API_URL).origin}/brand/${env.AGENTSHOST_SITE_ID}.css`
+    : undefined;
 ---
 
 <!doctype html>
@@ -41,7 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="stylesheet" href="/_agents-host/brand.css" />
+    {brandCss && <link rel="stylesheet" href={brandCss} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

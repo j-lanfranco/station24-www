@@ -8,7 +8,30 @@
   "assets": {
     "html_handling": "auto-trailing-slash"
   },
-  "routes": [{ "pattern": "stage.station24.ca", "custom_domain": true }],
+  // previews_enabled also serves Previews on <name>.stage.station24.ca, where the platform's
+  // Turnstile widget (registered for station24.ca and hosts under it) works.
+  "routes": [{ "pattern": "stage.station24.ca", "custom_domain": true, "previews_enabled": true }],
   "workers_dev": false,
-  "observability": { "enabled": true }
+  // The agents.host site contract for the stage Worker itself.
+  "vars": {
+    "AGENTSHOST_SITE_ID": "ste_mwb45xfcpdk2oke3tc70",
+    "AGENTSHOST_SITE_URL": "https://stage.station24.ca",
+    "AGENTSHOST_API_URL": "https://agents.host/api/v1",
+    "AGENTSHOST_TURNSTILE_SITEKEY": "0x4AAAAAAFyRuZ__Oj1Tt6OX"
+  },
+  // Previews are served on workers.dev (with X-Robots-Tag: noindex); production stays off workers.dev.
+  "preview_urls": true,
+  "observability": { "enabled": true },
+  // Worker Previews: nothing above is inherited except assets, compatibility_date and placement.
+  "previews": {
+    // The agents.host site contract, as the platform writes it into its own Worker for this site
+    // (ste-mwb45xfcpdk2oke3tc70). AGENTSHOST_API_KEY is a secret: set it per Preview or on the Previews Base.
+    "vars": {
+      "AGENTSHOST_SITE_ID": "ste_mwb45xfcpdk2oke3tc70",
+      "AGENTSHOST_SITE_URL": "https://station24.ca",
+      "AGENTSHOST_API_URL": "https://agents.host/api/v1",
+      "AGENTSHOST_TURNSTILE_SITEKEY": "0x4AAAAAAFyRuZ__Oj1Tt6OX"
+    },
+    "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }
+  }
 }

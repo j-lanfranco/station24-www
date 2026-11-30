@@ -75,6 +75,5 @@ export const sendSiteEmail = async (email: SiteEmail) => {
   if (!response.ok) throw new ApiError(response.status, await response.text().catch(() => ""));
 };
 
-/** Requests reach the Worker through the platform, which puts the visitor first in X-Forwarded-For. */
-export const visitorAddress = (request: Request) =>
-  request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("cf-connecting-ip") || "";
+/** Nothing sits in front of the Worker, so X-Forwarded-For is whatever the visitor sent: trust only Cloudflare's address. */
+export const visitorAddress = (request: Request) => request.headers.get("cf-connecting-ip") ?? "";
