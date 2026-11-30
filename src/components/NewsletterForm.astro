@@ -1,0 +1,30 @@
+---
+import { CONSENT_TEXT } from "../lib/leads";
+---
+
+<form class="lead-form dark newsletter-form" data-lead-form data-theme="dark" data-success="You're subscribed. Watch your inbox for our next update." novalidate>
+  <input type="hidden" name="kind" value="newsletter" />
+  <div class="form-grid">
+    <label class="field">
+      <span class="mono">Name *</span>
+      <input name="name" autocomplete="name" required maxlength="200" />
+      <small data-issue="name"></small>
+    </label>
+    <label class="field">
+      <span class="mono">Email *</span>
+      <input name="email" type="email" autocomplete="email" required maxlength="320" />
+      <small data-issue="email"></small>
+    </label>
+  </div>
+  <label class="consent">
+    <input type="checkbox" name="consent" required />
+    <span>{CONSENT_TEXT}</span>
+  </label>
+  <small class="consent-issue" data-issue="consent"></small>
+  <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  <div class="human-check" data-human-check></div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-amber">Subscribe</button>
+    <p class="form-status" data-status role="status" aria-live="polite"></p>
+  </div>
+</form>

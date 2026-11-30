@@ -1,0 +1,46 @@
+---
+import NewsletterForm from "./NewsletterForm.astro";
+---
+
+<div class="newsletter" id="newsletter">
+  <div class="newsletter-copy">
+    <p class="mono newsletter-label">Newsletter</p>
+    <h3>Rail supply news, <em>straight to your inbox.</em></h3>
+    <p>New articles, project updates and services from Station 24. A few emails a year; unsubscribe any time.</p>
+  </div>
+  <NewsletterForm />
+</div>
+
+<style>
+  .newsletter {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    padding: clamp(2rem, 4vw, 3.5rem);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--amber);
+    background: rgba(2, 3, 38, 0.6);
+  }
+  .newsletter-label {
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+  .newsletter h3 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    text-wrap: balance;
+  }
+  .newsletter h3 em {
+    font-style: normal;
+    color: var(--amber);
+  }
+  .newsletter-copy p:last-child {
+    margin-top: 1.25rem;
+    color: rgba(243, 239, 230, 0.78);
+  }
+  @media (max-width: 860px) {
+    .newsletter {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

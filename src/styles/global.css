@@ -102,3 +102,172 @@ p {
   background: var(--amber);
   color: var(--navy-ink);
 }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.15rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-amber {
+  background: var(--amber);
+  color: var(--navy-ink);
+}
+.btn-amber:hover {
+  background: var(--amber-2);
+}
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.btn-ghost:hover {
+  border-color: #fff;
+}
+
+/* Lead forms (contact and newsletter), on paper (.light) or navy (.dark) */
+.lead-form {
+  --field-bg: #fff;
+  --field-text: var(--navy-ink);
+  --field-line: rgba(1, 0, 80, 0.22);
+  --field-muted: rgba(1, 0, 80, 0.62);
+  display: grid;
+  gap: 1.25rem;
+}
+.lead-form.dark {
+  --field-bg: rgba(255, 255, 255, 0.06);
+  --field-text: var(--paper);
+  --field-line: rgba(255, 255, 255, 0.28);
+  --field-muted: rgba(243, 239, 230, 0.7);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+.field.wide {
+  grid-column: 1 / -1;
+}
+.field > .mono {
+  color: var(--field-muted);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--field-text);
+  background: var(--field-bg);
+  border: 1px solid var(--field-line);
+  border-radius: 2px;
+  padding: 0.75rem 0.85rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+.field select option {
+  color: var(--navy-ink);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.consent input:focus-visible {
+  outline: none;
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(242, 165, 28, 0.35);
+}
+.field.invalid input,
+.field.invalid textarea {
+  border-color: #c2410c;
+}
+.field small,
+.consent-issue {
+  color: #c2410c;
+  font-size: 0.85rem;
+  min-height: 0;
+}
+.lead-form.dark .field small,
+.lead-form.dark .consent-issue {
+  color: var(--amber-2);
+}
+.consent {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  color: var(--field-muted);
+  cursor: pointer;
+}
+.consent input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--amber);
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.human-check:empty {
+  display: none;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+.form-actions .btn {
+  border: 0;
+  cursor: pointer;
+}
+.form-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+.form-status {
+  font-size: 0.95rem;
+  color: var(--field-muted);
+}
+.form-status[data-tone="ok"] {
+  color: var(--field-text);
+  font-weight: 600;
+}
+.form-status[data-tone="error"] {
+  color: #c2410c;
+}
+.lead-form.dark .form-status[data-tone="error"] {
+  color: var(--amber-2);
+}
+.form-fine {
+  font-size: 0.85rem;
+  color: var(--field-muted);
+}
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,42 @@
+---
+import ArticleCard from "./ArticleCard.astro";
+import { latestArticles, type Article } from "../lib/news";
+
+let articles: Article[] = [];
+try {
+  articles = (await latestArticles(3)).records;
+} catch (error) {
+  console.error("latest news unavailable", error);
+}
+---
+
+{
+  articles.length > 0 ? (
+    <>
+      <div class="news-grid">
+        {articles.map((article) => <ArticleCard article={article} />)}
+      </div>
+      <a href="/news" class="btn btn-ghost news-all">All news</a>
+    </>
+  ) : (
+    <p class="news-empty">Our first updates are on their way. Subscribe below and we'll send them to you.</p>
+  )
+}
+
+<style>
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+  }
+  .news-all {
+    margin-top: 2.5rem;
+  }
+  .news-empty {
+    max-width: 36rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--amber);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(243, 239, 230, 0.82);
+  }
+</style>

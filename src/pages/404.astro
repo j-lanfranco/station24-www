@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+// Rendered by the Worker: the platform stores prerendered files without a Content-Type,
+// and a not-found answer for an on-demand page would otherwise show as text.
+export const prerender = false;
+---
+
+<Layout title="Page not found — Station 24 Ltd">
+  <SiteHeader />
+  <main class="wrap missing">
+    <p class="mono">404 · Off the line</p>
+    <h1>This page isn't <em>on the schedule.</em></h1>
+    <p>The page may have moved, or the link may be mistyped.</p>
+    <div class="actions">
+      <a href="/" class="btn btn-amber">Home</a>
+      <a href="/news" class="btn btn-ghost">News</a>
+    </div>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .missing {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    padding-block: clamp(5rem, 14vw, 10rem);
+  }
+  .missing .mono {
+    color: var(--amber);
+  }
+  h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--amber);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+</style>

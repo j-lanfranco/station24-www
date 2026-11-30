@@ -1,0 +1,49 @@
+---
+import { CONSENT_TEXT, SERVICE_INTERESTS } from "../lib/leads";
+---
+
+<form class="lead-form light" data-lead-form data-theme="light" data-success="Thank you. Your message is with our team and we'll be in touch shortly." novalidate>
+  <input type="hidden" name="kind" value="enquiry" />
+  <div class="form-grid">
+    <label class="field">
+      <span class="mono">Name *</span>
+      <input name="name" autocomplete="name" required maxlength="200" />
+      <small data-issue="name"></small>
+    </label>
+    <label class="field">
+      <span class="mono">Email *</span>
+      <input name="email" type="email" autocomplete="email" required maxlength="320" />
+      <small data-issue="email"></small>
+    </label>
+    <label class="field">
+      <span class="mono">Company</span>
+      <input name="company" autocomplete="organization" maxlength="200" />
+    </label>
+    <label class="field">
+      <span class="mono">Phone</span>
+      <input name="phone" type="tel" autocomplete="tel" maxlength="50" />
+    </label>
+    <label class="field wide">
+      <span class="mono">How can we help?</span>
+      <select name="service_interest">
+        {Object.entries(SERVICE_INTERESTS).map(([value, label]) => <option value={value} selected={value === "general"}>{label}</option>)}
+      </select>
+    </label>
+    <label class="field wide">
+      <span class="mono">Message *</span>
+      <textarea name="message" rows="5" required maxlength="5000"></textarea>
+      <small data-issue="message"></small>
+    </label>
+  </div>
+  <label class="consent">
+    <input type="checkbox" name="consent" />
+    <span>{CONSENT_TEXT}</span>
+  </label>
+  <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  <div class="human-check" data-human-check></div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-amber">Send message</button>
+    <p class="form-status" data-status role="status" aria-live="polite"></p>
+  </div>
+  <p class="form-fine">We use your details only to answer your enquiry. The newsletter box is optional.</p>
+</form>

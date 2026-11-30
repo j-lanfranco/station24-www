@@ -1,0 +1,110 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import NewsletterBand from "../../components/NewsletterBand.astro";
+import { articlesPage, type Article } from "../../lib/news";
+
+export const prerender = false;
+
+const after = Astro.url.searchParams.get("after") ?? undefined;
+let articles: Article[] = [];
+let next: string | null = null;
+let unavailable = false;
+try {
+  const page = await articlesPage(after);
+  articles = page.records;
+  next = page.hasMore ? page.nextCursor : null;
+} catch (error) {
+  console.error("news unavailable", error);
+  unavailable = true;
+  Astro.response.status = 503;
+}
+Astro.response.headers.set("cache-control", "public, max-age=60");
+---
+
+<Layout title="News — Station 24 Ltd" description="News, projects and updates from Station 24, supporting Canada's rail industry with procurement, logistics and supply chain solutions.">
+  <SiteHeader current="news" />
+  <main>
+    <section class="news-hero">
+      <div class="wrap">
+        <p class="mono section-label">News</p>
+        <h1>Updates from <em>the line.</em></h1>
+        <p class="news-intro">Projects, services and what's moving in Canada's rail supply chain.</p>
+      </div>
+    </section>
+
+    <section class="news-list">
+      <div class="wrap">
+        {unavailable && <p class="news-note">News is unavailable right now. Please try again in a minute.</p>}
+        {!unavailable && articles.length === 0 && (
+          <p class="news-note">{after ? "No older articles." : "Our first updates are on their way. Subscribe below and we'll send them to you."}</p>
+        )}
+        {articles.length > 0 && (
+          <div class="news-grid">
+            {articles.map((article) => <ArticleCard article={article} />)}
+          </div>
+        )}
+        <nav class="pager mono" aria-label="More articles">
+          {after && <a href="/news">← Latest</a>}
+          {next && <a href={`/news?after=${encodeURIComponent(next)}`}>Older articles →</a>}
+        </nav>
+        <NewsletterBand />
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .news-hero {
+    padding-block: clamp(4rem, 10vw, 7rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-label {
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--amber);
+  }
+  .news-intro {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    color: rgba(243, 239, 230, 0.82);
+    font-size: 1.15rem;
+  }
+  .news-list {
+    padding-block: clamp(3rem, 7vw, 5rem) clamp(4rem, 9vw, 7rem);
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+  }
+  .news-note {
+    max-width: 36rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--amber);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(243, 239, 230, 0.82);
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block: 2.5rem 4rem;
+  }
+  .pager a {
+    color: var(--amber-2);
+    text-decoration: none;
+  }
+  .pager a:hover {
+    text-decoration: underline;
+  }
+</style>
