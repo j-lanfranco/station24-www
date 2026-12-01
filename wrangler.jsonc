@@ -1,6 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "station24-stage",
+  // The top level is the live site: the Worker agents.host builds and deploys for station24.ca.
+  // `name`, `account_id` and the AGENTSHOST_ vars are the platform's; keep them as they are.
+  // The platform routes station24.ca itself, so no route is written here.
+  "name": "ste-mwb45xfcpdk2oke3tc70",
   "account_id": "f33246f4c965d6fad0e37e170ecaae27",
   "compatibility_date": "2026-09-01",
   // Built by @astrojs/cloudflare: the Worker serves the on-demand pages and Astro's own 404,
@@ -8,7 +11,50 @@
   "assets": {
     "html_handling": "auto-trailing-slash"
   },
-  "routes": [{ "pattern": "stage.station24.ca", "custom_domain": true }],
-  "workers_dev": false,
-  "observability": { "enabled": true }
+  "vars": {
+    "AGENTSHOST_SITE_ID": "ste_mwb45xfcpdk2oke3tc70",
+    "AGENTSHOST_SITE_URL": "https://station24.ca",
+    "AGENTSHOST_API_URL": "https://agents.host/api/v1",
+    "AGENTSHOST_TURNSTILE_SITEKEY": "0x4AAAAAAFyRuZ__Oj1Tt6OX"
+  },
+  "observability": { "enabled": true },
+  // Worker Previews: nothing above is inherited except assets, compatibility_date and placement.
+  // AGENTSHOST_API_KEY is a secret the platform places on each Preview it makes.
+  "previews": {
+    "vars": {
+      "AGENTSHOST_SITE_ID": "ste_mwb45xfcpdk2oke3tc70",
+      "AGENTSHOST_SITE_URL": "https://station24.ca",
+      "AGENTSHOST_API_URL": "https://agents.host/api/v1",
+      "AGENTSHOST_TURNSTILE_SITEKEY": "0x4AAAAAAFyRuZ__Oj1Tt6OX"
+    },
+    "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }
+  },
+  "env": {
+    // The stage Worker, deployed by hand (`pnpm deploy:stage`); agents.host reads past `env`.
+    "stage": {
+      "name": "station24-stage",
+      // previews_enabled also serves Previews on <name>.stage.station24.ca, where the platform's
+      // Turnstile widget (registered for station24.ca and hosts under it) works.
+      "routes": [{ "pattern": "stage.station24.ca", "custom_domain": true, "previews_enabled": true }],
+      "workers_dev": false,
+      // Previews are served on workers.dev (with X-Robots-Tag: noindex); stage itself stays off workers.dev.
+      "preview_urls": true,
+      "vars": {
+        "AGENTSHOST_SITE_ID": "ste_mwb45xfcpdk2oke3tc70",
+        "AGENTSHOST_SITE_URL": "https://stage.station24.ca",
+        "AGENTSHOST_API_URL": "https://agents.host/api/v1",
+        "AGENTSHOST_TURNSTILE_SITEKEY": "0x4AAAAAAFyRuZ__Oj1Tt6OX"
+      },
+      // AGENTSHOST_API_KEY is a secret: set it per Preview or on the stage Worker's Previews Base.
+      "previews": {
+        "vars": {
+          "AGENTSHOST_SITE_ID": "ste_mwb45xfcpdk2oke3tc70",
+          "AGENTSHOST_SITE_URL": "https://station24.ca",
+          "AGENTSHOST_API_URL": "https://agents.host/api/v1",
+          "AGENTSHOST_TURNSTILE_SITEKEY": "0x4AAAAAAFyRuZ__Oj1Tt6OX"
+        },
+        "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }
+      }
+    }
+  }
 }
