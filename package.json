@@ -11,8 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "pnpm typegen && astro",
-    "deploy": "pnpm run build && astro deploy",
-    "deploy:stage": "astro build && wrangler deploy"
+    "deploy:stage": "CLOUDFLARE_ENV=stage astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",
