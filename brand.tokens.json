@@ -1,0 +1,21 @@
+{
+  "revision": "6e170521",
+  "light": {
+    "brand": "#f0a400",
+    "brandForeground": "#1e1a15",
+    "background": "#f6f1e6",
+    "card": "#fcfaf4",
+    "border": "#ddd5c6",
+    "text": "#1e1a15",
+    "muted": "#6f675c"
+  },
+  "dark": {
+    "brand": "#ffb000",
+    "brandForeground": "#1e1a15",
+    "background": "#0b0e16",
+    "card": "#161a24",
+    "border": "#2a2f3b",
+    "text": "#f3efe6",
+    "muted": "#a9acb6"
+  }
+}
