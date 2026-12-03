@@ -1,0 +1,21 @@
+/* agents.host brand 6e170521: made from brand.tokens.json by brand_get; site_brand_sync replaces both when the workspace's brand changes. */
+:root {
+  --brand: #f0a400;
+  --brand-foreground: #1e1a15;
+  --brand-background: #f6f1e6;
+  --brand-card: #fcfaf4;
+  --brand-border: #ddd5c6;
+  --brand-text: #1e1a15;
+  --brand-muted: #6f675c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: #ffb000;
+    --brand-foreground: #1e1a15;
+    --brand-background: #0b0e16;
+    --brand-card: #161a24;
+    --brand-border: #2a2f3b;
+    --brand-text: #f3efe6;
+    --brand-muted: #a9acb6;
+  }
+}
