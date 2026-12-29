@@ -1,7 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 import { SECURITY_HEADERS } from "./lib/security-headers";
 
-/** Only the live site may be indexed: stage, Previews and deployment URLs are all noindex. */
+/** Only the live site may be indexed: every preview address is noindex. */
 const INDEXED_HOST = "station24.ca";
 
 export const onRequest = defineMiddleware(async (context, next) => {
